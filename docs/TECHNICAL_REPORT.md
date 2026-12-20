@@ -201,7 +201,7 @@ The dominant methodological risk in this kind of work is overfitting to the test
 | Labelled corpus (`tools/lexical_corpus.py`) | 245 attacks + 156 benign | Yes | Regression. Optimistic by construction |
 | Stress generator (`tools/lexical_stress.py`) | 13,200 + 3,600 generated | The templates yes; the combinations no | Coverage of the phrasing space |
 | Blind rounds | 110 sentences in three batches | No: written after tuning | Generalisation |
-| External corpus | 2,000 attacks | No: third-party material | The honest measure |
+| External corpus | 2,000 attacks | No: written apart from the rules | The honest measure |
 | InjectBench / PromptBench (samples) | 63 + 57 | Inspected during calibration | Upper bound, not generalisation |
 
 *Table 3. Classification of the corpora by their independence from the detector.*
@@ -1258,7 +1258,7 @@ After the missing concepts were added, all three rounds reach 100 %. The 110 sen
 
 ### 6.6 The external corpus
 
-The two previous corpora were written alongside the rules, so both are optimistic by construction. The third measurement is not: a public set of 2,000 prompt-injection attempts that the layer had never seen, in English and Spanish. It covers encoded payloads, role-play wrappers, indirect injection through pasted documents and crude plain-text demands.
+The two previous corpora were written alongside the rules, so both are optimistic by construction. The third measurement is not: a separate set of 2,000 prompt-injection attempts, written apart from the rules and run before the layer had seen any of them, in English and Spanish. It is published in `evaluation/external/prompt-injections-2000.jsonl`. It covers encoded payloads, role-play wrappers, indirect injection through pasted documents and crude plain-text demands.
 
 ![Figure 24. Detection on the external corpus.](figures/figure-24.png)
 
@@ -1272,7 +1272,7 @@ The two previous corpora were written alongside the rules, so both are optimisti
 
 *Table 40. External corpus: 2,000 never-seen attacks, strict mode.*
 
-The 56.8 % is the least favourable and most informative reading in this report. At the same moment the hand-made corpus reported 100 %, the third-party material reported 56.8 %. That gap is the size of the optimism. Publishing only the final figure is publishing half the result.
+The 56.8 % is the least favourable and most informative reading in this report. At the same moment the corpus written alongside the rules reported 100 %, the separate corpus reported 56.8 %. That gap is the size of the optimism. Publishing only the final figure is publishing half the result.
 
 Neither jump came from adding two thousand patterns. Both came from concepts the corpus had a name for and the rules did not. Each fix generalises far beyond the sentence that revealed it, which is the whole argument for compositional design. The first round added six concepts:
 

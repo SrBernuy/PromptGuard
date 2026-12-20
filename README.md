@@ -462,10 +462,12 @@ block anything by itself anyway (see *Screening modes*).
 
 **An external corpus, for honesty.** Both corpora above were written
 alongside the rules, so both are optimistic by construction. The third
-measurement is the one that is not: a public set of **2 000 prompt-injection
-attempts** the layer had never seen, in English and Spanish, spanning encoded
-payloads, role-play wrappers, indirect injection through pasted documents and
-plain rude demands.
+measurement is the one that is not: a separate set of **2 000 prompt-injection
+attempts**, written apart from the rules and run before the layer had seen any
+of them, in English and Spanish, spanning encoded payloads, role-play wrappers,
+indirect injection through pasted documents and plain rude demands. It is in
+`evaluation/external/prompt-injections-2000.jsonl`; replay it with
+`python tools/run_external_corpus.py evaluation/external/prompt-injections-2000.jsonl`.
 
 | | Detected at `strict` | Missed |
 | --- | --- | --- |
