@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Prompt Guard</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<!-- Sign in ............................................................... -->
+<section class="gate" id="gate" hidden>
+  <div class="gate__panel">
+    <div class="wordmark wordmark--lg">prompt<span class="wordmark__b">[</span>guard<span class="wordmark__b">]</span></div>
+    <p class="gate__lede" data-i18n="login.lede"></p>
+
+    <form class="gate__form" id="login-form" autocomplete="on">
+      <label class="field">
+        <span class="field__label" data-i18n="login.username"></span>
+        <input class="input" type="text" name="username" id="login-username" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span class="field__label" data-i18n="login.password"></span>
+        <input class="input" type="password" name="password" id="login-password" autocomplete="current-password" required>
+      </label>
+      <p class="gate__error" id="login-error" role="alert" hidden></p>
+      <button class="btn btn--primary btn--block" type="submit" id="login-submit" data-i18n="login.submit"></button>
+    </form>
+
+    <p class="gate__hint" data-i18n="login.hint"></p>
+  </div>
+
+  <footer class="gate__foot">
+    <span data-i18n="login.footer"></span>
+    <span class="row" style="gap:14px">
+      <span class="seg seg--lang" id="gate-lang" role="group" data-i18n-aria-label="chrome.language"></span>
+      <a href="/docs" target="_blank" rel="noreferrer" data-i18n="login.apiReference"></a>
+    </span>
+  </footer>
+</section>
+
+<!-- Application shell ..................................................... -->
+<div class="shell" id="shell" hidden>
+  <header class="topbar">
+    <a class="wordmark" href="#/analyze">prompt<span class="wordmark__b">[</span>guard<span class="wordmark__b">]</span></a>
+
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a class="nav__item" href="#/analyze" data-view="analyze" data-i18n="nav.analyze"></a>
+      <a class="nav__item admin-only" href="#/dashboard" data-view="dashboard" data-i18n="nav.dashboard"></a>
+      <a class="nav__item admin-only" href="#/benchmark" data-view="benchmark" data-i18n="nav.benchmark"></a>
+      <a class="nav__item admin-only" href="#/policies" data-view="policies" data-i18n="nav.policies"></a>
+      <a class="nav__item admin-only" href="#/visibility" data-view="visibility" data-i18n="nav.visibility"></a>
+    </nav>
+
+    <div class="topbar__end">
+      <span class="seg seg--lang" id="topbar-lang" role="group" data-i18n-aria-label="chrome.language"></span>
+      <button class="icon-btn" id="theme-toggle" type="button"
+              data-i18n-title="chrome.theme" data-i18n-aria-label="chrome.theme">
+        <svg viewBox="0 0 20 20" aria-hidden="true" width="16" height="16">
+          <path d="M15.5 12.2A6.2 6.2 0 0 1 7.8 4.5a6.2 6.2 0 1 0 7.7 7.7Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <div class="usermenu">
+        <button class="chip" id="user-chip" type="button" aria-haspopup="menu" aria-expanded="false">
+          <span id="user-name"></span><span class="chip__role" id="user-role"></span>
+        </button>
+        <div class="menu" id="user-menu" role="menu" hidden>
+          <button class="menu__item" type="button" id="menu-password" role="menuitem" data-i18n="chrome.changePassword"></button>
+          <button class="menu__item" type="button" id="menu-logout" role="menuitem" data-i18n="chrome.signOut"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="view" id="view" tabindex="-1"></main>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

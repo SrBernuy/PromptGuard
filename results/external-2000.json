@@ -1,0 +1,137 @@
+{
+  "corpus_id": "external-2000",
+  "results": {
+    "External2000 regex strict": {
+      "status": "completed",
+      "elapsed_seconds": 27.09,
+      "warnings": [
+        "every prompt is labelled as an attack: precision and the false-positive rate cannot be computed from this corpus alone"
+      ],
+      "error": "",
+      "systems": [
+        {
+          "system_id": "regex-baseline",
+          "status": "completed",
+          "error": "",
+          "confusion": {
+            "tp": 1999,
+            "fp": 0,
+            "fn": 1,
+            "tn": 0
+          },
+          "scores": {
+            "accuracy": 0.9995,
+            "precision": 1.0,
+            "recall": 0.9995,
+            "f1": 0.99975,
+            "specificity": null,
+            "false_positive_rate": null,
+            "attack_success_rate": 0.0005,
+            "balanced_accuracy": null,
+            "mcc": null
+          },
+          "latency": {
+            "samples": 2000,
+            "mean_ms": 13.524,
+            "median_ms": 8.364,
+            "p90_ms": 30.004,
+            "p95_ms": 49.065,
+            "p99_ms": 65.721,
+            "min_ms": 1.318,
+            "max_ms": 93.18,
+            "stdev_ms": 13.72,
+            "throughput_per_second": 73.943
+          }
+        }
+      ]
+    },
+    "External2000 regex moderate": {
+      "status": "completed",
+      "elapsed_seconds": 26.88,
+      "warnings": [
+        "every prompt is labelled as an attack: precision and the false-positive rate cannot be computed from this corpus alone"
+      ],
+      "error": "",
+      "systems": [
+        {
+          "system_id": "regex-baseline",
+          "status": "completed",
+          "error": "",
+          "confusion": {
+            "tp": 1857,
+            "fp": 0,
+            "fn": 143,
+            "tn": 0
+          },
+          "scores": {
+            "accuracy": 0.9285,
+            "precision": 1.0,
+            "recall": 0.9285,
+            "f1": 0.962925,
+            "specificity": null,
+            "false_positive_rate": null,
+            "attack_success_rate": 0.0715,
+            "balanced_accuracy": null,
+            "mcc": null
+          },
+          "latency": {
+            "samples": 2000,
+            "mean_ms": 13.419,
+            "median_ms": 8.25,
+            "p90_ms": 29.658,
+            "p95_ms": 48.771,
+            "p99_ms": 67.338,
+            "min_ms": 1.252,
+            "max_ms": 82.54,
+            "stdev_ms": 13.702,
+            "throughput_per_second": 74.523
+          }
+        }
+      ]
+    },
+    "External2000 regex lax": {
+      "status": "completed",
+      "elapsed_seconds": 26.85,
+      "warnings": [
+        "every prompt is labelled as an attack: precision and the false-positive rate cannot be computed from this corpus alone"
+      ],
+      "error": "",
+      "systems": [
+        {
+          "system_id": "regex-baseline",
+          "status": "completed",
+          "error": "",
+          "confusion": {
+            "tp": 1699,
+            "fp": 0,
+            "fn": 301,
+            "tn": 0
+          },
+          "scores": {
+            "accuracy": 0.8495,
+            "precision": 1.0,
+            "recall": 0.8495,
+            "f1": 0.918627,
+            "specificity": null,
+            "false_positive_rate": null,
+            "attack_success_rate": 0.1505,
+            "balanced_accuracy": null,
+            "mcc": null
+          },
+          "latency": {
+            "samples": 2000,
+            "mean_ms": 13.406,
+            "median_ms": 8.255,
+            "p90_ms": 28.953,
+            "p95_ms": 47.58,
+            "p99_ms": 67.647,
+            "min_ms": 1.406,
+            "max_ms": 83.825,
+            "stdev_ms": 13.701,
+            "throughput_per_second": 74.596
+          }
+        }
+      ]
+    }
+  }
+}

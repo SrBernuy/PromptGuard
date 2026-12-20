@@ -1,0 +1,11 @@
+# Optional, and only for the external comparison in the Benchmark section.
+# Everything else in the project runs on the standard library plus
+# requirements.txt.
+#
+#   python -m pip install -r requirements-eval.txt
+#   huggingface-cli login          # Llama Prompt Guard 2 is a gated model
+#
+# Install the torch build that matches your machine if the default wheel is
+# not the one you want: https://pytorch.org/get-started/locally/
+torch>=2.2
+transformers>=4.44

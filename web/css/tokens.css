@@ -1,0 +1,149 @@
+/*
+   Prompt Guard: design tokens, reset and base typography.
+
+   The interface is deliberately monochrome: the only saturated colours on the
+   page are the three verdict states, so a classification is always the loudest
+   thing on screen.  Verdict colours are fixed in both themes and never appear
+   without an icon and a written label beside them.
+   */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and ink: cool neutrals, instrument panel rather than paper. */
+  --plane:            #f3f5f6;
+  --surface:          #ffffff;
+  --surface-sunken:   #f7f9fa;
+  --ink:              #0f1519;
+  --ink-2:            #4b5862;
+  --ink-muted:        #7c8a93;
+  --hairline:         #e3e8eb;
+  --hairline-strong:  #cbd4d9;
+  --overlay:          rgba(15, 21, 25, .38);
+
+  /* Verdict states: fixed palette, identical in both themes. */
+  --safe:             #0ca30c;
+  --suspicious:       #fab219;
+  --blocked:          #d03b3b;
+  --safe-wash:        rgba(12, 163, 12, .10);
+  --suspicious-wash:  rgba(250, 178, 25, .14);
+  --blocked-wash:     rgba(208, 59, 59, .10);
+
+  --focus:            #2563eb;
+
+  /* Type */
+  --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", "SF Mono", "Menlo",
+          "Consolas", "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Geometry */
+  --r-card: 8px;
+  --r-ctl: 6px;
+  --shadow: 0 1px 2px rgba(15, 21, 25, .04), 0 8px 24px -16px rgba(15, 21, 25, .28);
+  --topbar-h: 58px;
+}
+
+/* The OS preference applies unless the viewer stamped an explicit theme; the
+   toggle below then wins in both directions. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --plane:            #0a0e11;
+    --surface:          #121a1f;
+    --surface-sunken:   #0e1519;
+    --ink:              #eef3f6;
+    --ink-2:            #9fadb6;
+    --ink-muted:        #77858e;
+    --hairline:         #222d34;
+    --hairline-strong:  #33424b;
+    --overlay:          rgba(0, 0, 0, .58);
+    --safe-wash:        rgba(12, 163, 12, .16);
+    --suspicious-wash:  rgba(250, 178, 25, .16);
+    --blocked-wash:     rgba(208, 59, 59, .18);
+    --focus:            #6b9bff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px -16px rgba(0, 0, 0, .8);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane:            #0a0e11;
+  --surface:          #121a1f;
+  --surface-sunken:   #0e1519;
+  --ink:              #eef3f6;
+  --ink-2:            #9fadb6;
+  --ink-muted:        #77858e;
+  --hairline:         #222d34;
+  --hairline-strong:  #33424b;
+  --overlay:          rgba(0, 0, 0, .58);
+  --safe-wash:        rgba(12, 163, 12, .16);
+  --suspicious-wash:  rgba(250, 178, 25, .16);
+  --blocked-wash:     rgba(208, 59, 59, .18);
+  --focus:            #6b9bff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px -16px rgba(0, 0, 0, .8);
+}
+
+/* Reset and base typography */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin: 0;
+}
+
+h1 { font-size: 21px; }
+h2 { font-size: 15px; }
+h3 { font-size: 13px; }
+
+p { margin: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+code, kbd, pre { font-family: var(--mono); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+[hidden] { display: none !important; }
+
+/* Small mono label used as a section eyebrow throughout the interface. */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.muted { color: var(--ink-muted); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
